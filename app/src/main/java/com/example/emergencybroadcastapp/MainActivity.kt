@@ -63,6 +63,7 @@ enum class AppScreen {
 class MainActivity : ComponentActivity() {
 
     private val templateManager by lazy { TemplateManager(applicationContext) }
+    private val firebaseSyncManager by lazy { FirebaseSyncManager(applicationContext) }
 
     private val requiredPermissions: Array<String> by lazy {
         val permissions = mutableListOf(
@@ -105,7 +106,8 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val meshStatus by NearbyForegroundService.status.collectAsStateWithLifecycle()
-            
+            val syncStatusText by firebaseSyncManager.syncStatus.collectAsStateWithLifecycle()
+
             MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
@@ -118,11 +120,13 @@ class MainActivity : ComponentActivity() {
                         onReadLogs = { readLogs() },
                         onExportLogs = { exportLogs() },
                         onClearLogs = { clearLogs() },
+                        onSyncLogs = { firebaseSyncManager.syncLogsToFirebase() },
                         onSimulateCustomAlert = { type, msgId, hops, latency, text, timestamp ->
                             simulateCustomTestAlert(type, msgId, hops, latency, text, timestamp)
                         },
                         meshStatus = meshStatus,
-                        templateManager = templateManager
+                        templateManager = templateManager,
+                        syncStatusText = syncStatusText
                     )
                 }
             }
@@ -143,21 +147,22 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun exportLogs() {
-        val file = File(filesDir, "mesh_latency_log.txt")
-        if (!file.exists() || file.length() == 0L) {
+        val csvFile = firebaseSyncManager.generateLocalCsvFile()
+        if (csvFile == null || !csvFile.exists() || csvFile.length() == 0L) {
             Toast.makeText(this, "No logs to export", Toast.LENGTH_SHORT).show()
             return
         }
         try {
-            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+            firebaseSyncManager.syncLogsToFirebase()
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", csvFile)
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
+                type = "text/csv"
                 putExtra(Intent.EXTRA_STREAM, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            startActivity(Intent.createChooser(shareIntent, "Export Logs"))
+            startActivity(Intent.createChooser(shareIntent, "Sync & Export CSV Logs (${firebaseSyncManager.participantId})"))
         } catch (e: Exception) {
-            Toast.makeText(this, "Failed to export logs: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Failed to export CSV logs: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -244,9 +249,11 @@ fun MainApp(
     onReadLogs: () -> String,
     onExportLogs: () -> Unit,
     onClearLogs: () -> Unit,
+    onSyncLogs: () -> Unit,
     onSimulateCustomAlert: (type: String, messageId: String, hops: Int, latencyMs: Long, customText: String, timestamp: Long) -> Unit,
     meshStatus: MeshStatus,
-    templateManager: TemplateManager
+    templateManager: TemplateManager,
+    syncStatusText: String
 ) {
     var currentScreen by rememberSaveable { mutableStateOf(AppScreen.MAIN) }
     var selectedTab by rememberSaveable { mutableIntStateOf(0) } // 0 = Broadcast, 1 = Feed
@@ -258,6 +265,7 @@ fun MainApp(
 
     val refreshLogs = {
         logsContent = onReadLogs()
+        onSyncLogs()
     }
 
     Scaffold(
@@ -372,7 +380,7 @@ fun MainApp(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text("Export Logs") },
+                            text = { Text("Sync and Export Logs") },
                             onClick = {
                                 menuExpanded = false
                                 onExportLogs()
@@ -420,7 +428,8 @@ fun MainApp(
                     } else {
                         FeedScreen(
                             rawLogText = logsContent,
-                            onRefresh = refreshLogs
+                            onRefresh = refreshLogs,
+                            syncStatusText = syncStatusText
                         )
                     }
                 }
@@ -461,18 +470,6 @@ fun MainApp(
 
 /**
  * SimulationConfigDialog provides an interactive form to configure and inject simulated alerts.
- *
- * LAYMAN EXPLANATION OF SIMULATION DIALOG:
- * When you tap "Simulate TEST EAB" or "Simulate TEST RAB" in the hamburger menu, this dialog pops up.
- * It lets you customize:
- * 1. Alert Type (Red Emergency vs Green Info Notification)
- * 2. Message Body text (custom message or one of the 4 saved templates)
- * 3. Device/Message ID (e.g. "000000" or custom ID)
- * 4. Hop Count (how many mesh hops the alert has traversed)
- * 5. Timestamp Offset (lets you test sorting order in the Feed)
- *
- * Clicking "Send / Trigger Simulation" writes the customized log line into `mesh_latency_log.txt`
- * and instantly updates the Broadcast Feed tab.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -728,7 +725,8 @@ fun MainDashboardScreen(
 @Composable
 fun FeedScreen(
     rawLogText: String,
-    onRefresh: () -> Unit
+    onRefresh: () -> Unit,
+    syncStatusText: String
 ) {
     val feedItems = remember(rawLogText) {
         parseLogsToFeedItems(rawLogText)
@@ -751,11 +749,28 @@ fun FeedScreen(
                     fontWeight = FontWeight.Bold,
                     color = Color.Black
                 )
-                Text(
-                    text = "${feedItems.size} events recorded",
-                    fontSize = 12.sp,
-                    color = Color.Gray
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = "${feedItems.size} events recorded",
+                        fontSize = 12.sp,
+                        color = Color.Gray
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color(0xFFE8F5E9)
+                    ) {
+                        Text(
+                            text = syncStatusText,
+                            fontSize = 10.sp,
+                            color = Color(0xFF2E7D32),
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                        )
+                    }
+                }
             }
 
             IconButton(onClick = onRefresh) {
