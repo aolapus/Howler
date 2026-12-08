@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Mobile Web Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header">
+        <h1>Howler User Manual</h1>
+      <nav class="language-switch" aria-label="Choose language">
+          <a href="usermanual.html" lang="en" aria-current="page">English</a>
+          <a href="usermanual_filipino.html" lang="tl">Filipino</a>
+      </nav>
+      <nav class="section-nav" aria-label="On this page">
+          <b>On this page:</b>
+          <ul>
+              <li><a href="#what-the-app-does">What the App Does</a></li>
+              <li><a href="#screens-navigation">Navigation</a></li>
+              <li><a href="#sending-an-alert">How to Send an Alert</a></li>
+              <li><a href="#mesh-receiver">Mesh Receiver</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+              <li><a href="#settings">Settings</a></li>
+              <li><a href="#researcher-contact">Contact the Researchers</a></li>
+          </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="what-the-app-does">
+          <h2>What the App Does</h2>
+            <p>With Howler, your phone becomes an <strong>offline radio node</strong>:</p>
+            <ul>
+                <li><strong>No Data or Internet Required</strong>: Using your phone, you can send messages through Bluetooth and Wi-Fi radios.</li><br>
+                <li><strong>Mesh Network Relay</strong>: Howler automatically sends messages to nearby phones. When one device receives a message, it forwards it to the next person, extending coverage throughout the community.</li><br>
+                <li><strong>Battery Monitoring</strong>: Howler keeps running even when the app is closed, while using very little battery.</li><br>
+            </ul>
+        </section>
+
+        <section id="screens-navigation">
+            <hr>
+            <h2>Navigation</h2>
+            <p>Howler is divided into two main screens, accessible from the <strong>Bottom Navigation Bar</strong>:</p>
+            <ol>
+                <li>
+                    <strong>Broadcast Tab</strong>
+                    <ul>
+                        <br>
+                        <li>Contains the main <strong>Mesh Receiver</strong> toggle switch that turns off the app.</li><br>
+                        <li>Contains the <strong>RED (Emergency)</strong> and <strong>GREEN (Info)</strong> broadcast buttons that will send alerts.</li><br>
+                    </ul>
+                    <figure class="manual-demo">
+                        <img src="images/TEMPLATE.gif" alt="Demonstration of the Mesh Receiver toggle">
+                        <figcaption>Mesh Receiver toggle demo</figcaption>
+                    </figure>
+                </li><br>
+                <li>
+                    <strong>Feed Tab </strong>
+                    <ul>
+                        <br>
+                        <li>Displays information about all received emergency alerts, sorted with the newest at the top.</li><br>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <hr>
+
+        <section id="sending-an-alert">
+            <h2> How to Send an Alert </h2>
+            <blockquote>
+                <p><strong>IMPORTANT:</strong> To prevent accidental triggers, broadcast buttons require you to <strong>press and hold for 3 seconds.</strong>. Releasing the button early cancels the broadcast.</p>
+            </blockquote>
+
+            <h3>Sending a Standard Alert</h3>
+            <ol>
+                <li>
+                    Press and hold either button for 3 full seconds:
+                    <ul>
+                        <br>
+                        <li><strong>RED BUTTON</strong>: Broadcasts an urgent <strong>Emergency Alert (EAB)</strong>that sounds alarms and sends notifications to nearby devices.</li><br>
+                        <li><strong>GREEN BUTTON</strong>: Broadcasts a <strong>Info Notification (RAB)</strong> that shows up in nearby devices' notifications.</li><br>
+                    </ul>
+                </li><br>
+                <li>Keep holding your finger as the white progress bar fills up.   </li><br>
+                <li>When the bar reaches 100% and displays <strong>"SENT!"</strong>, release your finger.</li><br>
+            </ol>
+            <figure class="manual-demo">
+                <img src="images/BROADCAST%20DEMO.gif" alt="Demonstration of broadcasting an emergency or information alert">
+                <figcaption>Broadcast demo</figcaption>
+            </figure>
+
+            <hr>
+
+            <h3>Sending a Custom Template Message (Gesture Drag)</h3>
+            <p>You can choose a specific pre-written message using a quick drag gesture:</p>
+            <ol>
+                <li><strong>Press and hold</strong> the RED or GREEN button down with your finger.</li><br>
+                <li>
+                    <strong>Drag your finger</strong> into one of four corners on the button during the 3-second hold: <br>
+                    <ul>
+                        <br>
+                        <li><strong>Top-Left</strong>: Template 1 (e.g., <em>"Medical Emergency - Need immediate aid"</em>)</li><br>
+                        <li><strong>Top-Right</strong>: Template 2 (e.g., <em>"Evacuation Alert - Move to safe area"</em>)</li><br>
+                        <li><strong>Bottom-Left</strong>: Template 3 (e.g., <em>"Search &amp; Rescue Needed"</em>)</li><br>
+                        <li><strong>Bottom-Right</strong>: Template 4 (e.g., <em>"Status OK - Safe at rendezvous point"</em>)</li><br>
+                    </ul>
+                </li><br>
+                <li>The selected message highlights in <strong style="color:rgb(169, 128, 33)">Yellow</strong>. Hold until the progress bar reaches 100% to send.</li><br>
+            </ol>
+            <hr>
+
+            <h3>Customizing Your Templates</h3>
+            <ol>
+                <li>Tap the <strong>Settings (&#9776;)</strong> in the top-right corner of the top navigation bar.</li><br>
+                <li>Select <strong>Edit Templates</strong>.</li><br>
+                <li>Type your custom message text for Template 1, 2, 3, or 4.</li><br>
+                <li>Tap <strong>Save Templates</strong>.</li><br>
+            </ol>
+            <figure class="manual-demo">
+                <img src="images/TEMPLATEEDIT.gif" alt="Demonstration of editing message templates">
+                <figcaption>Template editing demo</figcaption>
+            </figure>
+        </section>
+
+        <hr>
+
+        <section id="mesh-receiver">
+            <h2>Mesh Receiver</h2>
+            <ul>
+                <li>Ensure the <strong>Mesh Receiver</strong> switch on the main screen is toggled <strong>ON</strong> (Green switch).</li><br>
+                <li>Leaving the switch ON enables your phone to receive incoming emergency alerts from neighbors and automatically help relay broadcasts to others in need.</li><br>
+                <li>If you turn the switch OFF, your phone becomes silent and will not receive or relay mesh alerts until toggled back ON.</li><br>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section id="troubleshooting">
+            <h2>Troubleshooting Problems</h2>
+            <blockquote>
+                <p><strong style="color:crimson">WARNING:</strong> Nearby mesh broadcasting requires both <strong>Bluetooth</strong> and <strong>Location Services</strong> to be turned ON in your phone's Android settings.</p>
+            </blockquote>
+
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th align="left">Problem</th>
+                        <th align="left">Cause</th>
+                        <th align="left">Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Error: "Bluetooth is OFF"</strong></td>
+                        <td>Bluetooth radio is disabled.</td>
+                        <td>Open Android Settings or Quick Settings and turn <strong>Bluetooth ON</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Error: "Location is OFF"</strong></td>
+                        <td>Android requires Location Services for local device discovery.</td>
+                        <td>Turn <strong>Location Services ON</strong> in your phone's settings.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alerts not reaching nearby devices</strong></td>
+                        <td>Out of radio range or receiver turned OFF.</td>
+                        <td>
+                            1. Ensure the <strong>Mesh Receiver</strong> switch is ON on both phones.<br><br>
+                            
+                            2. If in Airplane Mode, ensure Bluetooth is manually re-enabled.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>"No Broadcast History Yet" in Feed</strong></td>
+                        <td>No alerts have been received yet.</td>
+                        <td>
+                             Tap the <strong>Refresh</strong> icon on the top right of the Feed tab.<br>
+                           
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <hr>
+        <section id="settings">
+            <h2> Settings </h2>
+            <p>Tap the <strong>&#9776;</strong> icon on the top right of the green navigation header to access:</p>
+            <ul>
+                <li><strong>Edit Templates</strong>: Customize your 4 pre-written emergency text messages.</li><br>
+                <li><strong>View Raw Logs</strong>: View technical timestamps, device IDs, latency metrics, and hop counts.</li><br>
+                <li><strong>Sync & Export Logs</strong>: Save or share your mesh log history as a <code>.txt</code> file via Email, Drive, Files app, or Bluetooth.</li><br>
+                <li><strong>Clear Logs</strong>: Clear past log history from your phone. <strong style="color:crimson">Do not press this option unless instructed by researchers. </strong></li><br>
+                <li><strong>Simulate TEST EAB / RAB</strong>: Opens an interactive test tool to inject custom test alerts into your feed without making an actual radio broadcast.<strong style="color:crimson">Do not press this option unless instructed by researchers. </strong></li><br>
+            </ul>
+        </section>
+        <hr>
+        <section id="researcher-contact">
+            <h2> Contact the Researchers</h2>
+            <p>For questions or assistance, contact the researchers using the details below:</p>
+            <ul>
+                <li><strong>Name</strong>: Ashton Valdezco</li><br>
+                <li><strong>Email</strong>: <a href="mailto:ashton_valdezco0095@claretschool.edu.ph">ashton_valdezco0095@claretschool.edu.ph</a></li><br>
+                <li><strong>Phone</strong>: <a href="tel:+63939606632485">+639606632485</a></li><br>
+            </ul>
+        </section>
+    </main>
+  <script src="script.js"></script>
+</body>
+</html>

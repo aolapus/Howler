@@ -52,24 +52,7 @@ data class MeshStatus(
     val lastError: String? = null
 )
 
-/**
- * NearbyForegroundService handles low-power peer detection and emergency mesh networking.
- *
- * LAYMAN EXPLANATION OF HOW THIS WORKS:
- * 1. Low-Power BLE Pre-Filter (Battery Saving):
- *    Instead of keeping heavy, battery-draining Google Nearby Connections discovery running 24/7,
- *    this service broadcasts a lightweight "Howler" Bluetooth beacon (using native Android BLE)
- *    and listens for matching beacons from other nearby phones running the app.
- *
- * 2. Lazy-Loading Nearby Connections:
- *    When the low-power BLE scanner detects a neighboring Howler beacon, it "wakes up" and lazy-loads
- *    Google Nearby Connections P2P_CLUSTER mode to perform the high-speed data connection handshake.
- *
- * 3. Emergency Payload & Hop-Counting:
- *    Once connected, emergency alerts or info notifications are transmitted using JSON payloads.
- *    Each message carries a unique ID, origin timestamp, and a hop counter. Neighbors automatically
- *    relay the message to their own connected peers while incrementing the hop counter.
- */
+
 class NearbyForegroundService : Service() {
 
     // Unique Service Identifier for Google Nearby Connections
@@ -202,14 +185,7 @@ class NearbyForegroundService : Service() {
         return START_STICKY
     }
 
-    /**
-     * Starts low-power native Android Bluetooth Low Energy (BLE) Advertising and Scanning.
-     *
-     * LAYMAN EXPLANATION:
-     * This acts as an efficient "radar". It continuously sends out a lightweight Bluetooth signal
-     * containing Howler's unique ID and scans for matching signals from nearby phones.
-     * It uses minimal battery power compared to heavy Wi-Fi/Bluetooth P2P discovery.
-     */
+
     private fun startBleAdvertisingAndScanning() {
         val bluetoothManager = getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
         val bluetoothAdapter = bluetoothManager?.adapter
@@ -339,14 +315,14 @@ class NearbyForegroundService : Service() {
     }
 
     /**
-     * Callback listener for native BLE scanning events.
-     * When a matching Howler BLE beacon is detected nearby, it triggers lazy-loading of Nearby Connections.
+     *  listener for native BLE scanning events
+     * When a matching Howler BLE beacon is detected nearby, it triggers lazy-loading of Nearby Connections
      */
     private val bleScanCallback = object : ScanCallback() {
         override fun onScanResult(callbackType: Int, result: ScanResult?) {
             super.onScanResult(callbackType, result)
             if (result != null) {
-                Log.d("BleFilter", "Howler BLE peer signal detected! Triggering lazy load...")
+                Log.d("BleFilter", "Howler  peer signal detected, Triggering lazy load...")
                 triggerNearbyConnectionsLazyLoad()
             }
         }
@@ -366,13 +342,6 @@ class NearbyForegroundService : Service() {
         }
     }
 
-    /**
-     * Lazy-loads Google Nearby Connections on demand.
-     *
-     * LAYMAN EXPLANATION:
-     * This function spins up heavy Google Nearby Connections (P2P_CLUSTER) discovery and advertising
-     * ONLY when a Howler peer is detected nearby via native BLE or when an emergency alert is triggered.
-     */
     @Synchronized
     private fun triggerNearbyConnectionsLazyLoad() {
         if (!isNearbyConnectionsActive) {

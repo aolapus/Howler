@@ -14,25 +14,6 @@ import java.util.TimeZone
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-
-/**
- * FirebaseSyncManager handles participant identification, CSV log generation,
- * and automatic background synchronization to Cloud Firestore and Firebase Storage.
- *
- * LAYMAN EXPLANATION OF HOW THIS WORKS:
- * 1. Participant ID (PD_XXXX):
- *    Every device generates a unique Participant ID (e.g., "PD_A1B2") which stays saved in SharedPreferences.
- *    This ensures that logs exported or synced from this phone are clearly distinguished from other participants.
- *
- * 2. Local CSV Exporter (howler_export_PD_XXXX.csv):
- *    Converts raw mesh latency logs into a clean, spreadsheet-ready CSV file with columns:
- *    Participant_ID, Message_ID, Alert_Type, Hop_Count, Latency_ms, Message_Text, Timestamp_ISO8601
- *
- * 3. Offline-First Firebase Sync:
- *    Cloud Firestore has built-in offline persistence enabled. When off-grid, log rows are saved in
- *    local phone memory. When Wi-Fi or cellular internet is restored, Firebase automatically syncs
- *    the data to the database, updating the status to "Synced to database".
- */
 class FirebaseSyncManager(private val context: Context) {
 
     private val prefs: SharedPreferences = context.getSharedPreferences("howler_firebase_prefs", Context.MODE_PRIVATE)

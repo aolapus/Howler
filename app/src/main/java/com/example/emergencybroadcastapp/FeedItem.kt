@@ -4,17 +4,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * FeedItem represents a single parsed broadcast event displayed in the Message Feed tab.
- *
- * LAYMAN EXPLANATION:
- * When the app receives or logs a mesh alert, it writes a line of raw text into `mesh_latency_log.txt`.
- * This FeedItem data class converts that raw line into a clean, human-readable card with:
- * - Red/Green alert status indicator
- * - Formatted date/time timestamp (e.g. "Nov 11, 2026 • 14:32:05")
- * - Hop count & latency metrics
- * - Custom template message text or fallback description
- */
+
 data class FeedItem(
     val id: String,
     val type: String,               // "EMERGENCY_ALERT" (EAB - Red) vs "INFO_NOTIFICATION" (RAB - Green)
@@ -26,10 +16,7 @@ data class FeedItem(
     val isEmergency: Boolean
 )
 
-/**
- * Helper function to parse raw text lines from `mesh_latency_log.txt` into a list of FeedItem objects
- * sorted in descending recency order (newest broadcasts at the top).
- */
+
 fun parseLogsToFeedItems(rawLogText: String): List<FeedItem> {
     if (rawLogText.isBlank() || rawLogText.startsWith("No logs found")) {
         return emptyList()
