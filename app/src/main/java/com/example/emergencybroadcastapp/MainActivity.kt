@@ -5,6 +5,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import android.widget.Toast
 import java.io.File
 import java.io.FileOutputStream
@@ -29,6 +31,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
@@ -51,6 +54,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 
@@ -259,6 +263,7 @@ fun MainApp(
     var selectedTab by rememberSaveable { mutableIntStateOf(0) } // 0 = Broadcast, 1 = Feed
     var menuExpanded by remember { mutableStateOf(false) }
     var logsContent by remember { mutableStateOf("") }
+    var isUserManualOpen by rememberSaveable { mutableStateOf(false) }
 
     var showSimulationDialog by remember { mutableStateOf(false) }
     var simulationDialogType by remember { mutableStateOf("EMERGENCY_ALERT") }
@@ -336,6 +341,23 @@ fun MainApp(
                     .height(64.dp),
                 contentAlignment = Alignment.Center
             ) {
+                // Upper-left User Manual Toggle Button (Lightbulb / Close)
+                Box(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .align(Alignment.CenterStart)
+                        .padding(start = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    IconButton(onClick = { isUserManualOpen = !isUserManualOpen }) {
+                        Icon(
+                            imageVector = if (isUserManualOpen) Icons.Default.Close else Icons.Default.Info,
+                            contentDescription = if (isUserManualOpen) "Close User Manual" else "Open User Manual",
+                            tint = Color.White
+                        )
+                    }
+                }
+
                 Image(
                     painter = painterResource(id = R.drawable.howler_logo),
                     contentDescription = "Howler Logo",
@@ -414,41 +436,45 @@ fun MainApp(
                 }
             }
 
-            // Body Content based on active screen and bottom tab
-            when (currentScreen) {
-                AppScreen.MAIN -> {
-                    if (selectedTab == 0) {
-                        MainDashboardScreen(
-                            onEmergencyTriggered = onEmergencyTriggered,
-                            onInfoTriggered = onInfoTriggered,
-                            onToggleMesh = onToggleMesh,
-                            meshStatus = meshStatus,
-                            templateManager = templateManager
-                        )
-                    } else {
-                        FeedScreen(
-                            rawLogText = logsContent,
-                            onRefresh = refreshLogs,
-                            syncStatusText = syncStatusText
+            // Body Content based on active screen and user manual state
+            if (isUserManualOpen) {
+                UserManualScreen()
+            } else {
+                when (currentScreen) {
+                    AppScreen.MAIN -> {
+                        if (selectedTab == 0) {
+                            MainDashboardScreen(
+                                onEmergencyTriggered = onEmergencyTriggered,
+                                onInfoTriggered = onInfoTriggered,
+                                onToggleMesh = onToggleMesh,
+                                meshStatus = meshStatus,
+                                templateManager = templateManager
+                            )
+                        } else {
+                            FeedScreen(
+                                rawLogText = logsContent,
+                                onRefresh = refreshLogs,
+                                syncStatusText = syncStatusText
+                            )
+                        }
+                    }
+                    AppScreen.LOGS -> {
+                        LogsScreen(
+                            logs = logsContent,
+                            onBack = { currentScreen = AppScreen.MAIN },
+                            onExport = onExportLogs,
+                            onClear = {
+                                onClearLogs()
+                                refreshLogs()
+                            }
                         )
                     }
-                }
-                AppScreen.LOGS -> {
-                    LogsScreen(
-                        logs = logsContent,
-                        onBack = { currentScreen = AppScreen.MAIN },
-                        onExport = onExportLogs,
-                        onClear = {
-                            onClearLogs()
-                            refreshLogs()
-                        }
-                    )
-                }
-                AppScreen.TEMPLATES -> {
-                    TemplatesScreen(
-                        templateManager = templateManager,
-                        onBack = { currentScreen = AppScreen.MAIN }
-                    )
+                    AppScreen.TEMPLATES -> {
+                        TemplatesScreen(
+                            templateManager = templateManager,
+                            onBack = { currentScreen = AppScreen.MAIN }
+                        )
+                    }
                 }
             }
         }
@@ -466,6 +492,42 @@ fun MainApp(
             }
         )
     }
+}
+
+/**
+ * UserManualScreen renders the static HTML User Manual from app assets using an in-app Android WebView.
+ *
+ * LAYMAN EXPLANATION:
+ * Loads `usermanual.html` from `app/src/main/assets/user_manual/`. Because all CSS styles, custom fonts,
+ * GIF animations, and English/Filipino language switching links are stored locally inside assets,
+ * the entire user manual functions completely offline inside the app!
+ */
+@Composable
+fun UserManualScreen() {
+    AndroidView(
+        factory = { context ->
+            WebView(context).apply {
+                settings.javaScriptEnabled = true
+                settings.allowFileAccess = true
+                settings.allowContentAccess = true
+                settings.domStorageEnabled = true
+                webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(
+                        view: WebView?,
+                        url: String?
+                    ): Boolean {
+                        // Keep internal asset navigation inside the WebView
+                        if (url != null && url.startsWith("file:///android_asset/")) {
+                            return false
+                        }
+                        return super.shouldOverrideUrlLoading(view, url)
+                    }
+                }
+                loadUrl("file:///android_asset/user_manual/usermanual.html")
+            }
+        },
+        modifier = Modifier.fillMaxSize()
+    )
 }
 
 /**

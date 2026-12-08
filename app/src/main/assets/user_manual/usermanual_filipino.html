@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Gabay sa Paggamit ng Howler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header">
+        <h1>Howler User Manual</h1>
+      <nav class="language-switch" aria-label="Piliin ang wika">
+          <a href="usermanual.html" lang="en">English</a>
+          <a href="usermanual_filipino.html" lang="tl" aria-current="page">Filipino</a>
+      </nav>
+      <nav class="section-nav" aria-label="Sa pahinang ito">
+          <b>Puntahan:</b>
+          <ul>
+              <li><a href="#what-the-app-does">Ang Ginagawa ng App</a></li>
+              <li><a href="#screens-navigation">Navigation</a></li>
+              <li><a href="#sending-an-alert">Paano Magpadala ng Alert</a></li>
+              <li><a href="#mesh-receiver">Mesh Receiver</a></li>
+              <li><a href="#troubleshooting">Troubleshooting</a></li>
+              <li><a href="#settings">Settings</a></li>
+              <li><a href="#researcher-contact">I-contact mga Mananaliksik</a></li>
+          </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="what-the-app-does">
+          <h2>Ang Ginagawa ng App</h2>
+            <p>Gamit ang Howler, ang iyong cellphone ay magiging <strong>offline radio node</strong>:</p>
+            <ul>
+                <li><strong>Walang Kailangang Data o Internet</strong>: Gamit ang iyong cellphone, makakapag-send ka ng mga mensahe sa pamamagitan ng Bluetooth at Wi-Fi radios.</li><br>
+                <li><strong>Mesh Network Relay</strong>: Awtomatikong nagpapadala ito ng mensahe sa mga kalapit na cellphone. Kapag natanggap ito ng isang device, ipapasa naman nito sa susunod na tao upang mapalawak ang coverage sa buong komunidad.</li><br>
+                <li><strong>Battery Monitoring</strong>: Nananatiling tumatakbo ang Howler kahit nakasara ang app, at kaunti lamang ang gamit nitong bateriya.</li><br>
+            </ul>
+        </section>
+
+        <section id="screens-navigation">
+            <hr>
+            <h2>Navigation</h2>
+            <p>Nakahati ang Howler sa dalawang main screen na makikita sa <strong>Bottom Navigation Bar</strong>:</p>
+            <ol>
+                <li>
+                    <strong>Broadcast Tab</strong>
+                    <ul>
+                        <br>
+                        <li>Naglalaman ng pangunahing <strong>Mesh Receiver</strong> toggle switch na nagpapatay sa app.</li><br>
+                        <li>Naglalaman ng <strong>RED (Emergency)</strong> at <strong>GREEN (Info)</strong> broadcast buttons na magpapadala ng mga alert.</li><br>
+                    </ul>
+                    <figure class="manual-demo">
+                        <img src="images/TEMPLATE.gif" alt="Demonstrasyon ng Mesh Receiver toggle">
+                        <figcaption>Demo ng Mesh Receiver toggle</figcaption>
+                    </figure>
+                </li><br>
+                <li>
+                    <strong>Feed Tab</strong>
+                    <ul>
+                        <br>
+                        <li>Nagpapakita ng impormasyon tungkol sa lahat ng natanggap na emergency alert, nakaayos mula sa pinakabago sa itaas.</li><br>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <hr>
+
+        <section id="sending-an-alert">
+            <h2>Paano Magpadala ng Alert</h2>
+            <blockquote>
+                <p><strong>MAHALAGA:</strong> Upang maiwasan ang hindi sinasadyang pag-trigger, kailangang <strong>pindutin at hawakan nang 3 segundo</strong> ang mga broadcast button. Kapag binitawan agad ang button, makakansela ang broadcast.</p>
+            </blockquote>
+
+            <h3>Pagpapadala ng Standard Alert</h3>
+            <ol>
+                <li>
+                    Pindutin at hawakan ang alinmang button nang 3 segundo:
+                    <ul>
+                        <br>
+                        <li><strong style="color:crimson">RED BUTTON</strong>: Nagbo-broadcast ng urgent na <strong style="color:crimson">Emergency Alert (EAB)</strong> na nagpapatunog ng alarm at nagpapadala ng notification sa mga kalapit na device.</li><br>
+                        <li><strong>GREEN BUTTON</strong>: Nagbo-broadcast ng <strong>Info Notification (RAB)</strong> na lumalabas sa mga notification ng mga kalapit na device.</li><br>
+                    </ul>
+                </li><br>
+                <li>Panatilihing nakahawak ang iyong daliri habang napupuno ang puting progress bar.</li><br>
+                <li>Kapag umabot sa 100% ang bar at lumabas ang <strong>"SENT!"</strong>, bitawan ang iyong daliri.</li><br>
+            </ol>
+            <figure class="manual-demo">
+                <img src="images/BROADCAST%20DEMO.gif" alt="Demonstrasyon ng pag-broadcast ng emergency o information alert">
+                <figcaption>Demo ng pag-broadcast</figcaption>
+            </figure>
+
+            <hr>
+
+            <h3>Pagpapadala ng Custom Template Message (Gesture Drag)</h3>
+            <p>Maaari kang pumili ng partikular na pre-written message gamit ang mabilis na drag gesture:</p>
+            <ol>
+                <li><strong>Pindutin at hawakan</strong> pababa ang RED o GREEN button gamit ang iyong daliri.</li><br>
+                <li>
+                    <strong>I-drag ang iyong daliri</strong> papunta sa isa sa apat na sulok ng button habang nakahawak nang 3 segundo: <br>
+                    <ul>
+                        <br>
+                        <li><strong>Top-Left</strong>: Template 1 (hal., <em>"Medical Emergency - Need immediate aid"</em>)</li><br>
+                        <li><strong>Top-Right</strong>: Template 2 (hal., <em>"Evacuation Alert - Move to safe area"</em>)</li><br>
+                        <li><strong>Bottom-Left</strong>: Template 3 (hal., <em>"Search &amp; Rescue Needed"</em>)</li><br>
+                        <li><strong>Bottom-Right</strong>: Template 4 (hal., <em>"Status OK - Safe at rendezvous point"</em>)</li><br>
+                    </ul>
+                </li><br>
+                <li>Magha-highlight sa <strong style="color:rgb(169, 128, 33)">Yellow</strong> ang napiling mensahe. Hawakan hanggang umabot sa 100% ang progress bar upang maipadala.</li><br>
+            </ol>
+            <hr>
+
+            <h3>Pag-customize ng Iyong mga Template</h3>
+            <ol>
+                <li>I-tap ang <strong>Settings (&#9776;)</strong> sa kanang itaas ng top navigation bar.</li><br>
+                <li>Piliin ang <strong>Edit Templates</strong>.</li><br>
+                <li>I-type ang iyong custom na mensahe para sa Template 1, 2, 3, o 4.</li><br>
+                <li>I-tap ang <strong>Save Templates</strong>.</li><br>
+            </ol>
+            <figure class="manual-demo">
+                <img src="images/TEMPLATEEDIT.gif" alt="Demonstrasyon ng pag-edit ng mga template ng mensahe">
+                <figcaption>Demo ng pag-edit ng template</figcaption>
+            </figure>
+        </section>
+
+        <hr>
+
+        <section id="mesh-receiver">
+            <h3>Mesh Receiver</h3>
+            <ul>
+                <li>Siguraduhing naka-<strong>ON</strong> (Green switch) ang <strong>Mesh Receiver</strong> switch sa main screen.</li><br>
+                <li>Kapag naka-ON ang switch, makakatanggap ang iyong phone ng mga papasok na emergency alert mula sa mga kapitbahay at awtomatikong makakatulong sa pag-relay ng mga broadcast sa iba pang nangangailangan.</li><br>
+                <li>Kung i-OFF mo ang switch, magiging silent ang iyong phone at hindi ito makakatanggap o magre-relay ng mga mesh alert hangga't hindi ibinabalik sa ON.</li><br>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section id="troubleshooting">
+            <h3> Pag-troubleshoot ng mga Problema</h3>
+            <blockquote>
+                <p><strong style="color:crimson">BABALA:</strong> Kailangang parehong naka-<strong>ON</strong> ang <strong>Bluetooth</strong> at <strong>Location Services</strong> sa Android settings ng iyong phone para gumana ang malapitang mesh broadcasting.</p>
+            </blockquote>
+
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th align="left">Problema</th>
+                        <th align="left">Dahilan</th>
+                        <th align="left">Solusyon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Error: "Bluetooth is OFF"</strong></td>
+                        <td>Naka-disable ang Bluetooth radio.</td>
+                        <td>Buksan ang Android Settings o Quick Settings at i-<strong>ON</strong> ang <strong>Bluetooth</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Error: "Location is OFF"</strong></td>
+                        <td>Kailangan ng Android ang Location Services para sa paghahanap ng mga kalapit na device.</td>
+                        <td>I-<strong>ON</strong> ang <strong>Location Services</strong> sa settings ng iyong phone.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hindi umaabot ang mga alert sa mga kalapit na device</strong></td>
+                        <td>Lampas na sa radio range o naka-OFF ang receiver.</td>
+                        <td>
+                            1. Siguraduhing naka-ON ang <strong>Mesh Receiver</strong> switch sa parehong phone.<br><br>
+                            2. Kung naka-Airplane Mode, siguraduhing manu-manong muling binuksan ang Bluetooth.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>"No Broadcast History Yet" sa Feed</strong></td>
+                        <td>Wala pang natatanggap na alert.</td>
+                        <td>
+                             I-tap ang <strong>Refresh</strong> icon sa kanang itaas ng Feed tab.<br>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <hr>
+        <section id="settings">
+            <h2> Settings</h2>
+            <p>I-tap ang <strong>&#9776;</strong> icon sa kanang itaas ng green navigation header upang ma-access ang:</p>
+            <ul>
+                <li><strong>Edit Templates</strong>: I-customize ang iyong 4 na pre-written emergency text message.</li><br>
+                <li><strong>View Raw Logs</strong>: Tingnan ang mga teknikal na timestamp, device ID, latency metric, at hop count.</li><br>
+                <li><strong>Sync & Export Logs</strong>: I-save o i-share ang  mesh log history bilang <code>.txt</code> file sa pamamagitan ng Email, Drive, Files app, o Bluetooth. </li><br>
+                <li><strong>Clear Logs</strong>: Burahin ang mga nakaraang log history mula sa iyong phone. <strong style="color:crimson">Huwag pindutin hangga't walang abiso mula sa mga mananaliksik. </strong></li><br>
+                <li><strong>Simulate TEST EAB / RAB</strong>: Nagbubukas ng interactive test tool upang maglagay ng mga custom test alert sa iyong feed.<strong style="color:crimson"> Huwag pindutin hangga't walang abiso mula sa mga mananaliksik. </strong></li><br>
+            </ul>
+        </section>
+        <hr>
+        <section id="researcher-contact">
+            <h2> I-contact ang mga Mananaliksik</h2>
+            <p>Para sa mga tanong o tulong, i-contact ang mga mananaliksik gamit ang mga detalye sa ibaba:</p>
+            <ul>
+                <li><strong>Pangalan</strong>: Ashton Valdezco</li><br>
+                <li><strong>Email</strong>: <a href="mailto:ashton_valdezco0095@claretschool.edu.ph">ashton_valdezco0095@claretschool.edu.ph</a></li><br>
+                <li><strong>Telepono</strong>: <a href="tel:+63939606632485">+639606632485</a></li><br>
+            </ul>
+        </section>
+    </main>
+  <script src="script.js"></script>
+</body>
+</html>
